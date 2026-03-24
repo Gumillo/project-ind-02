@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taste - Serwis z muzyka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/greghub/green-audio-player/dist/css/green-audio-player.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero" aria-label="Sekcja powitalna">
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <h1 class="brand-title">T A S T E</h1>
+      <p class="brand-subtitle">Engage<br>In<br>Art</p>
+    </div>
+  </header>
+
+  <main class="app container">
+    <nav class="main-nav" aria-label="Nawigacja glowna">
+      <a class="nav-link active" href="#/home">Home</a>
+      <a class="nav-link" href="#/search">Search</a>
+      <a class="nav-link" href="#/discover">Discover</a>
+    </nav>
+
+    <section class="page" id="home" data-page="home">
+      <div id="home-categories" class="categories-bar" aria-live="polite"></div>
+      <div id="home-songs" class="song-list" aria-live="polite"></div>
+
+      <article class="subscribe-box" aria-label="Subskrypcja">
+        <img class="subscribe-bg" src="images/subscribe.jpg" alt="Artystyczne zdjecie koncertowe" />
+        <div class="subscribe-content">
+          <h2 class="subscribe-title" data-uppercase="true">Subscribe now</h2>
+          <div class="subscribe-grid">
+            <a class="join-btn" href="/join-now" data-uppercase="true">Join now</a>
+            <div class="subscribe-copy">
+              <p class="artist-name">Dean <span>Henson</span></p>
+              <p class="album-note" data-uppercase="true">New album</p>
+              <p class="album-subnote">Available only for subscribers</p>
+            </div>
+            <img class="artist-poster" src="images/artist.jpg" alt="Okladka nowego albumu" />
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="page hidden" id="search" data-page="search">
+      <form id="search-form" class="search-form" autocomplete="off">
+        <h2 class="search-title" data-uppercase="true">Search</h2>
+        <div class="search-row">
+          <div class="search-field">
+            <label for="search-input">Name</label>
+            <input id="search-input" type="text" name="phrase" placeholder="np. at" />
+          </div>
+          <div class="search-field">
+            <label for="search-category">Category</label>
+            <select id="search-category" name="category"></select>
+          </div>
+        </div>
+        <div class="search-actions">
+          <button type="submit" data-uppercase="true">Search</button>
+        </div>
+      </form>
+      <div id="search-results" class="song-list" aria-live="polite"></div>
+    </section>
+
+    <section class="page hidden" id="discover" data-page="discover">
+      <div class="discover-header">
+        <h2>Discover</h2>
+        <button id="discover-random" class="discover-btn" type="button" data-uppercase="true">Try again</button>
+      </div>
+      <div id="discover-result" class="song-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">All rights reserved</footer>
+
+  <script src="https://cdn.jsdelivr.net/gh/greghub/green-audio-player/dist/js/green-audio-player.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

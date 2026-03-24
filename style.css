@@ -1,0 +1,487 @@
+:root {
+  --bg: #090b10;
+  --bg-deep: #050608;
+  --surface: #0d1018;
+  --surface-2: #131827;
+  --text: #f4f5f7;
+  --muted: #b4b7c4;
+  --accent: #d12c39;
+  --accent-soft: #ef4b5a;
+  --line: #262c3f;
+  --content-width: 560px;
+  --player-width: 340px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #000;
+  color: var(--text);
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.container {
+  width: min(100%, 1024px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background-image: url("images/background.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(8, 11, 18, 0.28) 0%, rgba(8, 11, 18, 0.62) 62%, rgba(8, 11, 18, 0.9) 100%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(110px, 19vw, 210px);
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(5, 6, 8, 0) 0%, rgba(5, 6, 8, 0.86) 70%, rgba(5, 6, 8, 1) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(3.4rem, 9vw, 7rem);
+  letter-spacing: 0.48em;
+  text-transform: uppercase;
+}
+
+.brand-subtitle {
+  margin: 12px 0 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.app {
+  background: #000;
+  padding-top: 26px;
+  padding-bottom: 52px;
+}
+
+.main-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 34px;
+  max-width: var(--content-width);
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 10px;
+}
+
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: color 0.22s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffffff;
+}
+
+.hidden {
+  display: none;
+}
+
+.categories-bar {
+  text-align: center;
+  max-width: var(--content-width);
+  margin: 4px auto 26px;
+}
+
+.categories-label {
+  margin: 0;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.category-link {
+  color: #d7d9e0;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.category-link:hover {
+  color: #ffffff;
+}
+
+.category-link.is-active {
+  color: var(--accent-soft);
+  font-weight: 700;
+}
+
+.song-list {
+  display: grid;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  justify-items: center;
+  gap: 22px;
+}
+
+.song-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.song-title {
+  width: min(100%, var(--player-width));
+  margin: 0 0 10px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+}
+
+.song-title span {
+  color: var(--accent-soft);
+}
+
+.song-meta {
+  width: min(100%, var(--player-width));
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.song-meta span:last-child {
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.song-meta strong {
+  color: var(--text);
+}
+
+.subscribe-box {
+  margin-top: 40px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--line);
+}
+
+.subscribe-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.subscribe-content {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(8, 11, 16, 0.78), rgba(8, 11, 16, 0.54));
+  padding: 28px;
+}
+
+.subscribe-title {
+  margin: 0 0 20px;
+  font-family: "Oswald", sans-serif;
+  letter-spacing: 0.2em;
+  font-size: clamp(1.5rem, 6vw, 2.8rem);
+}
+
+.subscribe-grid {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: 20px;
+}
+
+.join-btn {
+  align-self: center;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  padding: 14px 18px;
+  display: inline-flex;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.join-btn:hover {
+  background: #ea4251;
+  transform: translateY(-1px);
+}
+
+.artist-name {
+  margin: 0;
+  font-family: "Oswald", sans-serif;
+  line-height: 0.95;
+  font-size: clamp(2rem, 5.4vw, 3.6rem);
+  letter-spacing: 0.05em;
+}
+
+.artist-name span {
+  color: var(--accent-soft);
+}
+
+.album-note {
+  margin: 10px 0 0;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+}
+
+.album-subnote {
+  margin: 4px 0 0;
+  letter-spacing: 0.08em;
+}
+
+.artist-poster {
+  width: clamp(130px, 24vw, 240px);
+  border-radius: 4px;
+}
+
+.search-form {
+  max-width: var(--content-width);
+  margin-left: auto;
+  margin-right: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 26px;
+}
+
+.search-title {
+  margin: 0 0 16px;
+  text-align: center;
+  font-family: "Oswald", sans-serif;
+  letter-spacing: 0.24em;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.search-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.search-row input,
+.search-row select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #f3f3f3;
+  color: #111;
+  padding: 11px 12px;
+  font-size: 1rem;
+}
+
+.search-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.search-row button,
+.discover-btn {
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+.search-actions button {
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 12px 22px;
+  cursor: pointer;
+}
+
+.search-row button:hover,
+.search-actions button:hover,
+.discover-btn:hover {
+  background: #ea4251;
+}
+
+.discover-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  max-width: var(--content-width);
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 18px;
+}
+
+.discover-header h2 {
+  margin: 0;
+  font-family: "Oswald", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-footer {
+  text-align: center;
+  color: #9aa0b3;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  padding: 20px 12px 34px;
+}
+
+.player {
+  width: min(100%, var(--player-width));
+  max-width: var(--player-width);
+}
+
+.player audio {
+  display: none;
+}
+
+/* Custom look matching the provided player reference. */
+.green-audio-player {
+  width: 100%;
+  min-width: 0;
+  box-shadow: none;
+  background: #f4f4f4;
+  border-radius: 3px;
+  padding: 8px 12px;
+}
+
+.green-audio-player .controls {
+  background: transparent !important;
+}
+
+.green-audio-player .controls .slider {
+  margin-right: 8px;
+}
+
+.green-audio-player .controls .slider .gap-progress {
+  background-color: #e44753 !important;
+}
+
+.green-audio-player .controls .slider .gap-progress .pin {
+  background-color: #cf3644 !important;
+}
+
+.green-audio-player .volume .volume-btn .volume-intensity {
+  background-color: #d9d9d9 !important;
+}
+
+.green-audio-player .controls .slider .gap,
+.green-audio-player .volume .volume-controls .slider .gap {
+  background-color: #dfdfdf !important;
+}
+
+.green-audio-player .controls .controls__current-time,
+.green-audio-player .controls .controls__total-time {
+  color: #8b8b8b !important;
+}
+
+.green-audio-player .controls .slider .gap-progress {
+  height: 3px;
+}
+
+@media (max-width: 820px) {
+  .subscribe-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .artist-poster {
+    justify-self: start;
+  }
+
+  .join-btn {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .hero {
+    min-height: 44vh;
+  }
+
+  .brand-title {
+    letter-spacing: 0.2em;
+    font-size: clamp(2.2rem, 14vw, 3.8rem);
+  }
+
+  .brand-subtitle {
+    letter-spacing: 0.35em;
+    font-size: 0.68rem;
+  }
+
+  .search-row {
+    grid-template-columns: 1fr;
+  }
+
+  .search-actions button,
+  .discover-btn {
+    height: 44px;
+  }
+}
